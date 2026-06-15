@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometry & Aviation Physics Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Trigonometry Explorer</h1>
+            <p>Understand the math visually across different reference frames</p>
+            
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-target="tab-math">Standard Math (Unit Circle)</button>
+                <button class="tab-btn" data-target="tab-aviation">Aviation Physics (Airplane)</button>
+            </div>
+        </header>
+        
+        <main class="app-content">
+            <!-- ================= TAB 1: MATH ================= -->
+            <div id="tab-math" class="tab-pane active">
+                <div class="split-layout">
+                    <div class="visualization-panel">
+                        <svg id="unit-circle-svg" viewBox="-1.5 -1.5 3 3" xmlns="http://www.w3.org/2000/svg">
+                            <g id="math-plane" transform="scale(1, -1)">
+                                <!-- Grid and axes -->
+                                <line x1="-1.5" y1="0" x2="1.5" y2="0" class="axis" />
+                                <line x1="0" y1="-1.5" x2="0" y2="1.5" class="axis" />
+                                
+                                <!-- Tick marks -->
+                                <line x1="-1" y1="-0.05" x2="-1" y2="0.05" class="tick" />
+                                <line x1="1" y1="-0.05" x2="1" y2="0.05" class="tick" />
+                                <line x1="-0.05" y1="-1" x2="0.05" y2="-1" class="tick" />
+                                <line x1="-0.05" y1="1" x2="0.05" y2="1" class="tick" />
+                                
+                                <!-- Unit Circle -->
+                                <circle cx="0" cy="0" r="1" class="unit-circle-path" />
+                                
+                                <!-- Tangent axis (x=1) -->
+                                <line x1="1" y1="-1.5" x2="1" y2="1.5" class="tangent-axis" />
+                                
+                                <!-- Trig lines -->
+                                <g id="trig-group">
+                                    <line id="line-extension" class="extension-line" x1="0" y1="0" x2="0" y2="0" />
+                                    <line id="line-cos" class="trig-line cos-line" x1="0" y1="0" x2="1" y2="0" />
+                                    <line id="line-sin" class="trig-line sin-line" x1="1" y1="0" x2="1" y2="0" />
+                                    <line id="line-tan" class="trig-line tan-line" x1="1" y1="0" x2="1" y2="0" />
+                                    <line id="line-radius" class="trig-line radius-line" x1="0" y1="0" x2="1" y2="0" />
+                                </g>
+                                
+                                <!-- Angle arc -->
+                                <path id="angle-arc" class="angle-arc math-arc" d="" />
+                                
+                                <!-- Interactive point -->
+                                <circle id="drag-point" class="drag-point" cx="1" cy="0" r="0.06" />
+                            </g>
+                            <!-- Labels -->
+                            <text x="1.05" y="-0.05" class="svg-label">1</text>
+                            <text x="-1.15" y="-0.05" class="svg-label">-1</text>
+                            <text x="0.05" y="-1.05" class="svg-label">1</text>
+                            <text x="0.05" y="1.15" class="svg-label">-1</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="controls-panel glass-panel">
+                        <div class="control-group">
+                            <div class="slider-header">
+                                <label for="angle-slider">Angle (θ)</label>
+                                <span class="angle-badge">
+                                    <input type="number" id="angle-display" class="angle-input" value="0">°
+                                </span>
+                            </div>
+                            <input type="range" id="angle-slider" min="0" max="360" value="0" step="1">
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card rad-card">
+                                <div class="stat-title">Radians</div>
+                                <div class="stat-value" id="val-rad">0.00π</div>
+                            </div>
+                            <div class="stat-card sin-card">
+                                <div class="stat-title">sin(θ)</div>
+                                <div class="stat-value" id="val-sin">0.000</div>
+                            </div>
+                            <div class="stat-card cos-card">
+                                <div class="stat-title">cos(θ)</div>
+                                <div class="stat-value" id="val-cos">1.000</div>
+                            </div>
+                            <div class="stat-card tan-card">
+                                <div class="stat-title">tan(θ)</div>
+                                <div class="stat-value" id="val-tan">0.000</div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-section">
+                            <ul class="info-list">
+                                <li class="info-item sin-info">
+                                    <div class="info-dot"></div>
+                                    <p><strong>Sine (y-axis):</strong> Vertical distance. Opposite to horizontal angle.</p>
+                                </li>
+                                <li class="info-item cos-info">
+                                    <div class="info-dot"></div>
+                                    <p><strong>Cosine (x-axis):</strong> Horizontal distance. Adjacent to horizontal angle.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ================= TAB 2: AVIATION ================= -->
+            <div id="tab-aviation" class="tab-pane">
+                <div class="split-layout">
+                    <div class="visualization-panel">
+                        <svg id="plane-svg" viewBox="-2 -2 4 4" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background Grid -->
+                            <line x1="-2" y1="0" x2="2" y2="0" class="axis" />
+                            <line x1="0" y1="-2" x2="0" y2="2" class="axis" />
+                            
+                            <!-- Vertical Reference Line -->
+                            <line x1="0" y1="0" x2="0" y2="-2" class="reference-line" />
+                            
+                            <!-- The Airplane -->
+                            <g id="plane-group" transform="rotate(0)">
+                                <!-- Airplane tail view -->
+                                <rect x="-1.2" y="-0.04" width="2.4" height="0.08" fill="#94a3b8" rx="0.04" />
+                                <ellipse cx="0" cy="0" rx="0.15" ry="0.2" fill="#e2e8f0" />
+                                <polygon points="0,0 0,-0.4 0.06,-0.4" fill="#94a3b8" />
+                                
+                                <!-- Total Lift Vector -->
+                                <line x1="0" y1="0" x2="0" y2="-1.6" class="vector lift-main" />
+                                <polygon points="-0.06,-1.5 0.06,-1.5 0,-1.6" class="arrowhead lift-main-head" />
+                                <text x="-0.1" y="-1.7" class="svg-label lift-label">Total Lift (L)</text>
+                            </g>
+
+                            <!-- Weight Vector -->
+                            <line x1="0" y1="0" x2="0" y2="1.2" class="vector weight-main" />
+                            <polygon points="-0.06,1.1 0.06,1.1 0,1.2" class="arrowhead weight-main-head" />
+                            <text x="0.1" y="1.3" class="svg-label weight-label">Weight (W)</text>
+                            
+                            <!-- Vertical Lift Component -->
+                            <line id="lift-vert" x1="0" y1="0" x2="0" y2="-1.6" class="vector vert-comp" />
+                            <polygon id="lift-vert-head" points="-0.06,-1.5 0.06,-1.5 0,-1.6" class="arrowhead vert-head" />
+                            <text id="lift-vert-text" x="-0.1" y="-0.8" class="svg-label vert-label" text-anchor="end">L·cos(ϕ)</text>
+                            
+                            <!-- Horizontal Lift Component -->
+                            <line id="lift-horiz" x1="0" y1="-1.6" x2="0" y2="-1.6" class="vector horiz-comp" />
+                            <polygon id="lift-horiz-head" points="0,-1.6 0,-1.6 0,-1.6" class="arrowhead horiz-head" />
+                            <text id="lift-horiz-text" x="0" y="-1.7" class="svg-label horiz-label" text-anchor="middle"></text>
+                            
+                            <!-- Angle Arc -->
+                            <path id="bank-arc" class="bank-arc plane-arc" d="" />
+                            <text id="bank-angle-text" x="0" y="-0.5" class="svg-label bank-label"></text>
+                        </svg>
+                    </div>
+                    
+                    <div class="controls-panel glass-panel">
+                        <div class="control-group">
+                            <div class="slider-header">
+                                <label for="bank-slider">Bank Angle (Roll ϕ)</label>
+                                <span class="angle-badge">
+                                    <input type="number" id="bank-display" class="angle-input" value="0">°
+                                </span>
+                            </div>
+                            <input type="range" id="bank-slider" min="-60" max="60" value="0" step="1">
+                        </div>
+                        
+                        <div class="explanation">
+                            <p style="margin-bottom: 1rem; color: var(--text-muted);">Because the bank angle is measured from the <strong>vertical</strong> axis, the math flips.</p>
+                            
+                            <div class="math-box vert-box">
+                                <p><strong>Vertical Lift</strong> = opposes gravity</p>
+                                <p class="formula">L_v = L × cos(ϕ)</p>
+                            </div>
+                            <div class="math-box horiz-box">
+                                <p><strong>Horizontal Force</strong> = turns the plane</p>
+                                <p class="formula">L_h = L × sin(ϕ)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
